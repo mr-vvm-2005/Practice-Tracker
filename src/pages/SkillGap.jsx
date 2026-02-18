@@ -30,13 +30,22 @@ const SkillGap = () => {
     const { userStats, updateStats } = useApp();
     const [selectedRole, setSelectedRole] = useState(roles.find(r => r.id === userStats.targetRole) || roles[0]);
 
-    const skillMatch = Math.round(Math.random() * 40 + 40); // Simulate match logic
+    const [randomValues, setRandomValues] = useState({ match: 85, levels: [] });
+
+    React.useEffect(() => {
+        setRandomValues({
+            match: Math.round(Math.random() * 40 + 40),
+            levels: selectedRole.skills.map(() => Math.floor(Math.random() * 5 + 5))
+        });
+    }, [selectedRole]);
+
+    const skillMatch = randomValues.match;
 
     const chartData = {
         labels: selectedRole.skills,
         datasets: [{
             label: 'Your Level',
-            data: selectedRole.skills.map(() => Math.floor(Math.random() * 5 + 5)), // Simulating skill levels
+            data: randomValues.levels.length === selectedRole.skills.length ? randomValues.levels : selectedRole.skills.map(() => 5),
             backgroundColor: 'rgba(79, 70, 229, 0.2)',
             borderColor: '#4f46e5',
             pointBackgroundColor: '#4f46e5',

@@ -16,9 +16,8 @@ import {
 import { useApp } from '../../context/AppContext';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const Sidebar = ({ onOpenProfile }) => {
+const SidebarContent = ({ onOpenProfile, onClose }) => {
     const { userStats } = useApp();
-    const [isOpen, setIsOpen] = useState(false);
 
     const menuItems = [
         { name: 'Dashboard', path: '/', icon: LayoutDashboard },
@@ -29,7 +28,7 @@ const Sidebar = ({ onOpenProfile }) => {
         { name: 'Resources', path: '/resources', icon: Library },
     ];
 
-    const SidebarContent = () => (
+    return (
         <>
             <div className="p-8">
                 <div className="flex items-center gap-3">
@@ -46,7 +45,7 @@ const Sidebar = ({ onOpenProfile }) => {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-between p-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl transition-all shadow-lg shadow-indigo-600/20 group"
-                    onClick={() => setIsOpen(false)}
+                    onClick={onClose}
                 >
                     <div className="flex items-center gap-3">
                         <PenTool className="w-5 h-5" />
@@ -66,7 +65,7 @@ const Sidebar = ({ onOpenProfile }) => {
                     <NavLink
                         key={item.name}
                         to={item.path}
-                        onClick={() => setIsOpen(false)}
+                        onClick={onClose}
                         className={({ isActive }) => `
               flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group
               ${isActive
@@ -81,7 +80,7 @@ const Sidebar = ({ onOpenProfile }) => {
 
                 <div className="pt-4 mt-4 border-t border-slate-800/50">
                     <button
-                        onClick={() => { onOpenProfile(); setIsOpen(false); }}
+                        onClick={() => { onOpenProfile(); onClose && onClose(); }}
                         className="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-800 hover:text-white border border-transparent transition-all duration-200 group"
                     >
                         <User className="w-5 h-5 text-indigo-400 group-hover:scale-110 transition-transform" />
@@ -100,6 +99,10 @@ const Sidebar = ({ onOpenProfile }) => {
             </div>
         </>
     );
+};
+
+const Sidebar = ({ onOpenProfile }) => {
+    const [isOpen, setIsOpen] = useState(false);
 
     return (
         <>
@@ -113,7 +116,7 @@ const Sidebar = ({ onOpenProfile }) => {
 
             {/* Desktop Sidebar (Fixed) */}
             <aside className="hidden lg:flex fixed left-0 top-0 h-screen w-64 bg-slate-900 text-slate-300 border-r border-slate-800 z-50 flex-col">
-                <SidebarContent />
+                <SidebarContent onOpenProfile={onOpenProfile} onClose={() => setIsOpen(false)} />
             </aside>
 
             {/* Mobile Sidebar (Slide-in) */}
@@ -140,7 +143,7 @@ const Sidebar = ({ onOpenProfile }) => {
                             >
                                 <X className="w-6 h-6" />
                             </button>
-                            <SidebarContent />
+                            <SidebarContent onOpenProfile={onOpenProfile} onClose={() => setIsOpen(false)} />
                         </motion.aside>
                     </>
                 )}

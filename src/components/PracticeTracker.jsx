@@ -50,7 +50,7 @@ const PracticeTracker = ({ onProgressUpdate }) => {
         const progress = Math.round((completed / allTasks.length) * 100);
 
         if (onProgressUpdate) onProgressUpdate(progress);
-    }, [tasks]);
+    }, [tasks, onProgressUpdate]);
 
     const toggleTask = (category, id) => {
         setTasks(prev => {

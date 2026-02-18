@@ -22,8 +22,6 @@ const Roadmap = () => {
         setRoadmap(result);
     };
 
-    const currentRole = roles.find(r => r.id === role) || roles[0];
-
     return (
         <div className="space-y-8 animate-fade-in pb-20">
             <header>

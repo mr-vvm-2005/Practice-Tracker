@@ -25,15 +25,16 @@ ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip, 
 
 const SkillGap = ({ resumeText, onSkillAnalysis }) => {
     const [selectedRole, setSelectedRole] = useState(roles[0]);
-    const [analysis, setAnalysis] = useState(null);
+    const analysis = React.useMemo(() => {
+        if (!resumeText) return null;
+        return findSkillGaps(resumeText, selectedRole.skills);
+    }, [resumeText, selectedRole]);
 
     useEffect(() => {
-        if (resumeText) {
-            const result = findSkillGaps(resumeText, selectedRole.skills);
-            setAnalysis(result);
-            if (onSkillAnalysis) onSkillAnalysis(result.matchPercentage);
+        if (analysis && onSkillAnalysis) {
+            onSkillAnalysis(analysis.matchPercentage);
         }
-    }, [resumeText, selectedRole]);
+    }, [analysis, onSkillAnalysis]);
 
     const radarData = {
         labels: selectedRole.skills,
